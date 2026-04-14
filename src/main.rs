@@ -25,7 +25,12 @@ async fn main() {
     let app = Router::new()
         .route("/api/data", get(hello));
 
-    let addr = SocketAddr::from(([0,0,0,0], 8080));
+    let port = std::env::var("PORT")
+        .unwrap_or_else(|_| "8080".to_string())
+        .parse::<u16>()
+        .unwrap();
+
+    let addr = SocketAddr::from(([0,0,0,0], port));
 
     println!("Server running on {}", addr);
 
